@@ -1,0 +1,71 @@
+"""Settings-only browser checks against temporary config. No desktop operations."""
+from pathlib import Path
+import json
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright,expect
+from ui_settings import APP,instance,click,nav,ready
+
+with sync_playwright() as engine,TemporaryDirectory() as tmp:
+    b=engine.chromium.launch(headless=True)
+    with instance(b,tmp) as p:
+        click(p,'params')
+        def jump(key):
+            p.locator('[data-panel="'+key+'"]').click()
+            expect(p.locator('#group-'+key)).to_have_attribute('open','')
+        jump('hud')
+        expect(p.locator('#p-hudTransparency')).to_have_value('50')
+        expect(p.locator('#hudSample')).to_have_css('opacity','0.5')
+        p.locator('#group-hud').screenshot(path=APP/'build'/'hud-settings.png')
+        p.select_option('#p-hudPosition','TL')
+        p.fill('#p-hudOffsetX','12')
+        p.fill('#p-hudOffsetY','16')
+        p.fill('#p-hudTransparency','35')
+        expect(p.locator('#hudSample')).to_have_css('opacity','0.65')
+        expect(p.locator('#hudRange')).to_have_value('35')
+        p.locator('#hudRange').press('ArrowRight')
+        expect(p.locator('#p-hudTransparency')).to_have_value('36')
+        p.fill('#p-hudTransparency','50')
+        jump('points')
+        p.fill('#p-oldX','70')
+        p.fill('#p-returnDx','7')
+        p.locator('#group-points').screenshot(path=APP/'build'/'points-settings.png')
+        jump('mouse')
+        p.locator('#group-mouse [data-preset=slow]').click()
+        expect(p.locator('#p-dragMs')).to_have_value('900')
+        p.fill('#p-moveMs','185')
+        jump('return')
+        p.locator('#group-return').screenshot(path=APP/'build'/'return-settings.png')
+        p.locator('#group-return [data-preset=slow]').click()
+        expect(p.locator('#p-returnDragMs')).to_have_value('1200')
+        expect(p.locator('#returnReadout')).to_contain_text('1750')
+        p.locator('#group-return [data-preset=default]').click()
+        expect(p.locator('#p-returnDragMs')).to_have_value('600')
+        expect(p.locator('#p-moveMs')).to_have_value('185')
+        expect(p.locator('#p-oldX')).to_have_value('70')
+        p.fill('#p-returnSwitchMs','2300')
+        p.fill('#p-returnDragMs','950')
+        click(p,'commit')
+        p.reload()
+        ready(p)
+        click(p,'params')
+        expect(p.locator('#p-returnDragMs')).to_have_value('950')
+        expect(p.locator('#p-returnSwitchMs')).to_have_value('2300')
+        expect(p.locator('#p-hudPosition')).to_have_value('TL')
+        expect(p.locator('#p-hudOffsetY')).to_have_value('16')
+        expect(p.locator('#p-returnDx')).to_have_value('7')
+        for width in (1000,390):
+            p.set_viewport_size({'width':width,'height':920})
+            jump('return')
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        nav(p,'layout')
+        click(p,'params')
+        expect(p.locator('#p-hudPosition')).to_have_value('BC')
+        expect(p.locator('#p-hudTransparency')).to_have_value('50')
+        expect(p.locator('#p-moveMs')).to_have_value('100')
+        expect(p.locator('#p-returnDragMs')).to_have_count(0)
+        p.fill('#p-hudTransparency','60')
+        click(p,'commit')
+        saved=json.loads((Path(tmp)/'settings.json').read_text('utf8'))['tools']
+        assert saved['block']['hudTransparency']==50 and saved['layout']['hudTransparency']==60
+        print('HUD preview, location, offsets, timings, independent presets, save/reload and layouts OK')
+    b.close()

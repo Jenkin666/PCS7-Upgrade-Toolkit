@@ -1,0 +1,33 @@
+# Windows executables, runtime and update packages are distributed as release assets.
+/runtime/
+*.exe
+*.dll
+*.pyd
+*.zip
+/build/patch-*/
+/build/*.png
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local engineering data and raw captures. Keep the bundled example and pin templates.
+/assets/di.png
+/assets/do.png
+/assets/layout.png
+userdata/
+pictue/
+diagnostics/
+PCS7_Debug_*
+*.csv
+*.xls
+*.xlsm
+*.xlsx
+*.log
+*.jsonl
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+Thumbs.db

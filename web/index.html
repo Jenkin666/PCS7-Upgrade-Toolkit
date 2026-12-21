@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCS 7 Upgrade Toolkit</title>
+<link rel="icon" href="data:,">
+<link href="app.css" rel="stylesheet">
+<link href="extra.css" rel="stylesheet">
+<link href="execution.css" rel="stylesheet">
+<script src="app.js" defer></script>
+<script src="preferences.js" defer></script>
+<script src="tasks.js" defer></script>
+<script src="calibration.js" defer></script>
+<script src="guide.js" defer></script>
+<script src="execution.js" defer></script>
+<script src="maintenance.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#55dbc2"/><path d="M10 12h10v10H10zM23 21h9v10h-9zM20 16h7v5M15 22v5h8" stroke="#0b343a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div>PCS 7 <b>Upgrade</b><small>ENGINEERING TOOLKIT</small></div>
+  </div>
+  <div class="group">升级工具</div>
+  <nav id="tools"></nav>
+  <div class="group">工作区</div>
+  <nav id="more"></nav>
+  <div class="aside-foot"><div><i class="dot"></i> 本机运行</div><small id="version">Windows x64 · v1.0.12</small></div>
+</aside>
+<main>
+  <header><div id="crumb"></div><div class="right"><span id="status"></span><button type="button" class="bare" id="closeApp">退出</button></div></header>
+  <div class="container">
+    <div class="titlebar"><div><h1 id="title"></h1><div id="desc"></div></div><div id="actions" class="right"></div></div>
+    <div id="notice" hidden role="alert"></div>
+    <section id="content"></section>
+  </div>
+</main>
+<dialog id="dialog"><div class="heading"><h2 id="modalTitle"></h2><button id="dismiss" class="bare" aria-label="关闭窗口">✕</button></div><div id="modalBody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "DI": {
+    "required": ["in:VALUE", "out:Q"],
+    "targets": {"VALUE": "PV_In", "Q": "PV_Out", "QSUBS": "OosAct", "QBAD": "Bad", "QSIM": "SimAct", "SIM_ON": "SimOn", "SIM_I": "SimPV_In"}
+  },
+  "DO": {
+    "required": ["in:I", "out:VALUE"],
+    "targets": {"I": "PV_In", "VALUE": "PV_Out", "QBAD": "Bad", "QSIM": "SimAct", "SIM_ON": "SimOn", "SIM_I": "SimPV_In"}
+  }
+}
